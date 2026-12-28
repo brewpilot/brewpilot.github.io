@@ -1,169 +1,467 @@
-<!-- Favicon -->
-<link
-  rel="icon"
-  type="image/png"
-  sizes="32x32"
-  href="static/favicon/favicon-32x32.png"
-/>
-<link
-  rel="icon"
-  type="image/png"
-  sizes="16x16"
-  href="static/favicon/favicon-16x16.png"
-/>
-<link rel="apple-touch-icon" href="static/favicon/apple-touch-icon.png" />
-<link rel="manifest" href="static/favicon/site.webmanifest" />
-<link
-  rel="mask-icon"
-  href="static/favicon/safari-pinned-tab.svg"
-  color="#5bbad5"
-/>
-<link rel="shortcut icon" href="static/favicon/favicon.ico" />
-
-<!-- Optional: Add metadata -->
-<meta name="msapplication-TileColor" content="#ffffff" />
-<meta
-  name="msapplication-TileImage"
-  content="static/favicon/mstile-150x150.png"
-/>
-<meta name="theme-color" content="#ffffff" />
-
-<!-- Include Custom CSS -->
-<link rel="stylesheet" href="static/custom.css" />
-
-<link
-  href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-/>
-
-<script
-  src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
-  defer
-></script>
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Brew Pilot</title>
-  </head>
-  <body
-    x-data="{
-  isHovered: null,
-  features: [
-      { title: 'AI-Powered Content', desc: 'Generate engaging content tailored to your brand voice', icon: '🤖' },
-      { title: 'Brand Consistency', desc: 'Maintain consistent messaging across all channels', icon: '✨' },
-      { title: 'Time Savings', desc: 'Create content in minutes instead of hours', icon: '⚡' }
-  ]
-}"
-  >
-    <!-- Header -->
-    <header class="custom-header" x-data x-init="fetch('/components/nav_header.html').then(res => res.text()).then(html => $el.innerHTML = html)">
-      <!-- Header will load into here -->
-    </header>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outset: AI Content Tool for Independent Professionals</title>
+  <meta name="description" content="AI content tool for accountants, lawyers and consultants who've just gone out on their own. Ten minutes of questions, then it writes your marketing." />
+  <link rel="canonical" href="https://www.outsetapp.com/" />
+  <meta property="og:url" content="https://www.outsetapp.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Outset: AI Content Tool for Independent Professionals" />
+  <meta property="og:description" content="AI content tool for accountants, lawyers and consultants who've just gone out on their own. Ten minutes of questions, then it writes your marketing." />
+  <meta property="og:image" content="https://www.outsetapp.com/static/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/static/css/site.css" />
+  <link rel="stylesheet" href="/static/css/home.css" />
+  <noscript>
+    <style>
+      .scale-in, .ot-rise, .ots-rise, .ot-demo__window, .ot-arg__panel, .ot-arg__week, .ot-alt__grid, .ot-alt__col > * { opacity: 1 !important; transform: none !important; }
+      .ot-arg__mark { background-size: 100% 100% !important; }
+      .ot-alt__col--mark::before { transform: none !important; }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.outsetapp.com/#organization",
+          "name": "Outset",
+          "url": "https://www.outsetapp.com/",
+          "description": "Outset is an AI content tool for accountants, lawyers, financial advisors and consultants who have just gone out on their own. It interviews you for ten minutes, then writes your website copy, posts, client emails and referral notes, and tells you what to do next.",
+          "sameAs": [
+            "https://www.linkedin.com/company/outsetapp"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.outsetapp.com/#website",
+          "url": "https://www.outsetapp.com/",
+          "name": "Outset",
+          "publisher": {
+            "@id": "https://www.outsetapp.com/#organization"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.outsetapp.com/#software",
+          "name": "Outset",
+          "applicationCategory": "BusinessApplication",
+          "applicationSubCategory": "AI content tool",
+          "operatingSystem": "Web",
+          "description": "Outset is an AI content tool for accountants, lawyers, financial advisors and consultants who have just gone out on their own. It interviews you for ten minutes, then writes your website copy, posts, client emails and referral notes, and tells you what to do next.",
+          "publisher": {
+            "@id": "https://www.outsetapp.com/#organization"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "49",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          }
+        }
+      ]
+    }
+  </script>
+  <script async src="https://plausible.io/js/pa-e0hBB9z7fdnJUiY_tSe7k.js"></script>
+  <script>
+    window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
+    plausible.init = plausible.init || function (options) { plausible.o = options || {}; };
+    plausible.init();
+  </script>
+  <script type="module" src="/static/js/site.js"></script>
+  <script type="module" src="/static/js/home.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/"><img src="/static/images/logo-pine.png" alt="Outset" width="1200" height="600" /></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#guides">Guides</a>
+      </nav>
+      <div class="site-header__actions">
+        <button type="button" class="button" data-waitlist-open>Join the waitlist</button>
+        <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
 
-    <main class="container py-5">
-      <!-- Hero -->
-      <section class="text-center mb-5">
-        <h1 class="display-4 fw-medium mb-4">
-          Transform Your Content Creation
-        </h1>
-        <p class="lead text-muted mb-5">
-          AI-powered content generation tailored to your brand
-        </p>
-      </section>
-
-      <!-- Features -->
-      <section id="features" class="row g-4 mb-6">
-        <template x-for="feature in features">
-          <div class="col-md-4 d-flex">
-            <div class="feature-card p-4">
-              <span class="feature-icon mb-3" x-text="feature.icon"></span>
-              <h3 class="h4 mb-3" x-text="feature.title"></h3>
-              <p class="text-muted h-25 mb-0" x-text="feature.desc"></p>
+  <main>
+    <section class="hero">
+      <div class="hero__copy">
+        <h1>Never posted anything? <span>Get a week of marketing content that sounds human.</span></h1>
+        <p class="hero__lead"><strong>You did the brave part already. You left, you put your name on the door, and you got good at the work.</strong> Outset spends ten minutes asking about that work, then writes the posts, the client emails and the website copy for you.</p>
+        <div class="hero__actions">
+          <a class="button button--muted" href="#pricing">Compare the alternatives</a>
+          <button type="button" class="arrow-button" data-waitlist-open>
+            <span class="arrow-button__inner">
+              <span class="arrow-button__label">Join the waitlist</span>
+              <span class="arrow-button__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.0457 8.13128L5.8733 15.3037L4.69479 14.1252L11.8672 6.95277L5.54568 6.95277L5.54568 5.28636H14.7121V14.4528L13.0457 14.4528V8.13128Z" fill="currentColor"/></svg></span>
+            </span>
+          </button>
+        </div>
+        <p class="hero__note">No credit card required.</p>
+      </div>
+      <section class="ot-demo" data-reveal="0.25">
+        <div class="ot-demo__inner">
+          <div class="ot-demo__window" role="img" aria-label="A demonstration of the Outset interview. Outset asks questions about your work and you answer in your own words.">
+            <div class="ot-demo__bar" aria-hidden="true">
+              <span class="ot-demo__avatar">OT</span>
+              <span class="ot-demo__title" id="otDocTitle">Fall sale announcement</span>
+              <span class="ot-demo__chip ot-demo__chip--week">Planning</span>
+              <span class="ot-demo__chip ot-demo__chip--type" id="otTypeChip">Marketing</span>
+              <span class="ot-demo__spacer"></span>
+              <span class="ot-demo__save">Submit</span>
+            </div>
+            <div class="ot-demo__thread" aria-hidden="true">
+              <div class="ot-demo__yourow">
+                <div class="ot-demo__you" id="otYou"></div>
+                <span class="ot-demo__me"></span>
+              </div>
+              <div class="ot-demo__ask">
+                <span class="ot-demo__dot"></span>
+                <div class="ot-demo__qbody">
+                  <p class="ot-demo__qtext"><span id="otQ"></span><span class="ot-demo__caret"></span></p>
+                  <div class="ot-demo__eg" id="otEg">
+                    <p>For example:</p>
+                    <ul id="otEgList"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ot-demo__input" aria-hidden="true">
+              <div class="ot-demo__placeholder">Reply…</div>
+              <span class="ot-demo__tools"><span></span><span></span></span>
+              <span class="ot-demo__send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 15 21.5 11 13 2.5 9z"/></svg></span>
             </div>
           </div>
-        </template>
+          <div class="ot-visually-hidden">
+            <p>Examples of the questions Outset asks during the interview:</p>
+            <ul>
+              <li>What should the reader understand most clearly about this sale?</li>
+              <li>Let&rsquo;s establish your stance: what position are you taking?</li>
+              <li>Let&rsquo;s begin with your offering: what are you presenting?</li>
+              <li>Let&rsquo;s start with the core message. What update or decision are you sharing?</li>
+            </ul>
+          </div>
+        </div>
       </section>
+    </section>
 
-      <!-- Screenshots -->
-      <section id="previews" class="screenshots mb-5">
-        <h2 class="text-center h2 fw-medium mb-5">See It In Action</h2>
+    <section class="ots" data-reveal="0.15" id="how-it-works" aria-labelledby="ots-heading">
+      <div class="ots__inner">
+        <p class="ots__eyebrow ots-rise">How it works</p>
+        <h2 class="ots__heading ots-rise" id="ots-heading">Set out in four steps.</h2>
+        <ol class="ots__grid">
+          <li class="ots__card ots__card--mark ots-rise">
+            <span class="ots__vis" aria-hidden="true"><span class="ots__bubble"><i></i><i></i><i></i></span></span>
+            <p class="ots__num">01</p>
+            <h3 class="ots__title">Ten minutes of questions</h3>
+            <p class="ots__body">It asks about the work you have already done. Nothing to prepare and nothing to decide.</p>
+          </li>
+          <li class="ots__card ots-rise">
+            <span class="ots__vis" aria-hidden="true"><span class="ots__ring"></span><svg class="ots__mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></svg></span>
+            <p class="ots__num">02</p>
+            <h3 class="ots__title">Always up to date</h3>
+            <p class="ots__body">Ask it to go and research while you work. It pulls what is current on your topic, so nothing you publish is running on old information.</p>
+          </li>
+          <li class="ots__card ots-rise">
+            <span class="ots__vis" aria-hidden="true"><span class="ots__doc"><i></i><i></i><i></i></span></span>
+            <p class="ots__num">03</p>
+            <h3 class="ots__title">Your week fills in</h3>
+            <p class="ots__body">Posts, client emails, your website copy. Written from your answers and put in an order that makes sense.</p>
+          </li>
+          <li class="ots__card ots-rise">
+            <span class="ots__vis" aria-hidden="true"><svg class="ots__loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></span>
+            <p class="ots__num">04</p>
+            <h3 class="ots__title">Publish, and keep going</h3>
+            <p class="ots__body">Next week it asks what changed and writes the next round. The plan does not run out.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ot-arg" data-reveal="0.25" aria-labelledby="ot-arg-heading">
+      <div class="ot-arg__inner">
+        <div class="ot-arg__copy">
+          <p class="ot-arg__eyebrow">Planned and written, week by week</p>
+          <h2 class="ot-arg__heading" id="ot-arg-heading">You&rsquo;ll never open a <span class="ot-arg__mark">blank week</span> again.</h2>
+          <p class="ot-arg__subline">You bring what you know. Outset brings the plan.</p>
+          <p class="ot-arg__lede">No blank box, no prompting, no deciding what today&rsquo;s post should be. Every week Outset tells you what to do next and writes the copy for you, in the order a marketer would.</p>
+        </div>
+        <div class="ot-arg__panel">
+          <ol class="ot-arg__weeks">
+            <li class="ot-arg__week ot-arg__week--current">
+              <span class="ot-arg__ring" aria-hidden="true"></span>
+              <div class="ot-arg__body">
+                <div class="ot-arg__toprow">
+                  <span class="ot-arg__num">Week 1</span>
+                  <h3 class="ot-arg__title">Your website copy</h3>
+                  <span class="ot-arg__pill">Current</span>
+                </div>
+                <p class="ot-arg__text">Posts don&rsquo;t work until there&rsquo;s somewhere to send people.</p>
+              </div>
+            </li>
+            <li class="ot-arg__week">
+              <span class="ot-arg__ring" aria-hidden="true"></span>
+              <div class="ot-arg__body">
+                <div class="ot-arg__toprow">
+                  <span class="ot-arg__num">Week 2</span>
+                  <h3 class="ot-arg__title">Your first posts</h3>
+                </div>
+                <p class="ot-arg__text">Now they&rsquo;ve got somewhere to land.</p>
+              </div>
+            </li>
+            <li class="ot-arg__week">
+              <span class="ot-arg__ring" aria-hidden="true"></span>
+              <div class="ot-arg__body">
+                <div class="ot-arg__toprow">
+                  <span class="ot-arg__num">Week 3</span>
+                  <h3 class="ot-arg__title">Your client emails</h3>
+                </div>
+                <p class="ot-arg__text">That list you&rsquo;ve been meaning to do something with.</p>
+              </div>
+            </li>
+            <li class="ot-arg__week">
+              <span class="ot-arg__ring" aria-hidden="true"></span>
+              <div class="ot-arg__body">
+                <div class="ot-arg__toprow">
+                  <span class="ot-arg__num">Week 4</span>
+                  <h3 class="ot-arg__title">Then week five. Then week six.</h3>
+                </div>
+                <p class="ot-arg__text">It doesn&rsquo;t run out.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="ot-arg__panelfoot">Next up Monday &middot; 10 minutes</div>
+        </div>
+      </div>
+    </section>
+    <div class="week-cta">
+      <button type="button" class="arrow-button" data-waitlist-open>
+        <span class="arrow-button__inner">
+          <span class="arrow-button__label">Join the waitlist</span>
+          <span class="arrow-button__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.0457 8.13128L5.8733 15.3037L4.69479 14.1252L11.8672 6.95277L5.54568 6.95277L5.54568 5.28636H14.7121V14.4528L13.0457 14.4528V8.13128Z" fill="currentColor"/></svg></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="writes-section">
+      <section class="ot-writes" data-reveal="0.1" aria-labelledby="ot-writes-heading">
+        <div class="ot-writes__inner">
+          <p class="ot-eyebrow ot-writes__eyebrow ot-rise">What it writes</p>
+          <h2 class="ot-writes__heading ot-rise" id="ot-writes-heading">Everything you&rsquo;d have had to work out, already worked out<span class="ot-writes__pencil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span></h2>
+          <p class="ot-writes__sub ot-rise">Written from your answers in the interview, not from a prompt. Which is why it reads like you wrote it. Because more or less, you did.</p>
+          <ul class="ot-writes__grid">
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6"/><path d="M19.2 6.6a7.5 7.5 0 0 1 0 10.8"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">The announcement</h3><p class="ot-writes__body">You&rsquo;ve gone out on your own. This is the post that says so, without the press release voice.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 9.5h9M7.5 14h6"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">LinkedIn posts</h3><p class="ot-writes__body">For when you&rsquo;ve actually got something to say.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 6C7 6 5 8.3 5 11.2c0 2.4 1.7 4.2 4 4.2.3 0 .6 0 .9-.1-.5 1.5-1.8 2.6-3.2 3.1"/><path d="M19.6 6C17 6 15 8.3 15 11.2c0 2.4 1.7 4.2 4 4.2.3 0 .6 0 .9-.1-.5 1.5-1.8 2.6-3.2 3.1"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">Client stories</h3><p class="ot-writes__body">What someone came to you with, what you did, how it went.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.4 10.9c.5.4.9 1 .9 1.7v.4h5v-.4c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3Z"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">What you actually think</h3><p class="ot-writes__body">The thing you&rsquo;d say at dinner but haven&rsquo;t said online.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">Website and profile copy</h3><p class="ot-writes__body">What you do and who for, without the corporate throat-clearing.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.3-2.5 2.3"/><path d="M12 16.8h.01"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">Client answers</h3><p class="ot-writes__body">The question you&rsquo;ve now been asked four times, written once.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">Articles</h3><p class="ot-writes__body">Longer pieces about the problem you fix, for whoever&rsquo;s googling it at 11pm.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">Client newsletters</h3><p class="ot-writes__body">The monthly one that isn&rsquo;t identical to every other firm&rsquo;s.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h15l-3.5-3.5M21 16H6l3.5 3.5"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">Referral notes</h3><p class="ot-writes__body">Written for one person, or for a list.</p></span>
+            </li>
+            <li class="ot-writes__item ot-rise">
+              <span class="ot-writes__tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.6M8.4 13.2l7.2 4.2"/></svg></span>
+              <span class="ot-writes__copy"><h3 class="ot-writes__title">Email flows</h3><p class="ot-writes__body">The welcome, the follow-up, the one that goes out when nothing has happened in a month.</p></span>
+            </li>
+          </ul>
+          <p class="ot-writes__close ot-rise">None of it written from a prompt.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="pricing">
+      <section class="ot-alt" data-reveal="0.2" aria-labelledby="ot-alt-heading">
+        <div class="ot-alt__inner">
+          <p class="ot-eyebrow ot-alt__eyebrow ot-rise">What this replaces</p>
+          <h2 class="ot-alt__heading ot-rise" id="ot-alt-heading">The other ways to solve this.</h2>
+          <p class="ot-alt__sub ot-rise">All four of these work. Two cost more than a new practice wants to spend, one costs your evenings, and one takes ten minutes.</p>
+          <ul class="ot-alt__grid">
+            <li class="ot-alt__col">
+              <p class="ot-alt__label">Option 1 &middot; A ghostwriter</p>
+              <p class="ot-alt__figure"><span class="ot-alt__num" data-count="2000" data-prefix="$">$2,000</span><span class="ot-alt__unit">+ a month</span></p>
+              <p class="ot-alt__body">They&rsquo;re good, and they still need briefing. You stay the bottleneck, and what you get back is LinkedIn posts.</p>
+            </li>
+            <li class="ot-alt__col">
+              <p class="ot-alt__label">Option 2 &middot; An agency</p>
+              <p class="ot-alt__figure"><span class="ot-alt__num" data-count="3000" data-prefix="$">$3,000</span><span class="ot-alt__unit">+ a month</span></p>
+              <p class="ot-alt__body">A retainer, a monthly call and a plan you sign off. It runs while you pay for it and leaves nothing behind.</p>
+            </li>
+            <li class="ot-alt__col">
+              <p class="ot-alt__label">Option 3 &middot; Doing it yourself</p>
+              <p class="ot-alt__figure"><span class="ot-alt__num" data-count="10">10</span><span class="ot-alt__unit">+ hrs a week</span></p>
+              <p class="ot-alt__body">Deciding what to write is the part that takes the time. The writing was never the bottleneck.</p>
+            </li>
+            <li class="ot-alt__col ot-alt__col--mark">
+              <p class="ot-alt__label">Option 4 &middot; Outset</p>
+              <p class="ot-alt__figure"><span class="ot-alt__num" data-count="10">10</span><span class="ot-alt__unit">minutes a week</span></p>
+              <p class="ot-alt__body">You answer questions about work you have already done. It decides what comes next.</p>
+              <span class="ot-alt__badge"><i></i> Free during beta</span>
+            </li>
+          </ul>
+          <p class="ot-alt__foot ot-rise">Outset is in beta and free to use while it is. When we do charge, it will be a monthly software price rather than a retainer, because the thing doing the work is software.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="founders">
+      <div class="founders__inner">
+        <h2>Built by two engineers over four years</h2>
+        <ul>
+          <li>
+            <img src="/static/images/michael-hughes.jpg" alt="" width="168" height="168" loading="lazy" />
+            <h3>Michael Hughes</h3>
+            <p class="founders__role">Co-founder and CTO</p>
+            <p class="founders__previous">Previously Amazon, Meta and Mozilla.</p>
+          </li>
+          <li>
+            <img src="/static/images/christopher-bailey.jpg" alt="" width="168" height="168" loading="lazy" />
+            <h3>Christopher Bailey</h3>
+            <p class="founders__role">Co-founder and President</p>
+            <p class="founders__previous">Previously NuData Security, acquired by Mastercard.</p>
+          </li>
+        </ul>
+        <p class="founders__why">They noticed the same thing over and over: people who knew what they were doing had nothing to show for it online. Not because they had nothing to say. Because nobody ever handed them a plan.</p>
+      </div>
+    </section>
+
+    <section class="directory" id="guides">
+      <div class="directory__inner">
+        <div class="directory__head">
+          <h2>Guides for your profession, not for marketers</h2>
+          <a class="directory__all" href="/for/bookkeepers">See all guides →</a>
+        </div>
+        <ul>
+          <li><a href="/for/bookkeepers">Bookkeepers and accountants</a></li>
+          <li><a href="/for/lawyers">Lawyers</a></li>
+          <li><a href="/for/financial-advisors">Financial advisors</a></li>
+          <li><a href="/for/consultants">Consultants</a></li>
+          <li><a href="/for/fractional-execs">Fractional executives</a></li>
+          <li><a href="/for/msps">MSPs and IT consultants</a></li>
+          <li><a href="/for/coaches">Coaches</a></li>
+          <li><a href="/for/engineers-architects">Engineers and architects</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing-cta scale-in" data-reveal="0.1">
+      <div class="closing-cta__panel">
+        <h2>You don't need a marketing plan. <br />You need the next ten minutes.</h2>
         <div>
-          <div class="screenshot-card row align-items-center mb-5">
-            <div class="col-12 col-md-6">
-              <h3 class="h4 mb-3">Content Dashboard</h3>
-              <p class="text-secondary">
-                Visualize your content workflow with an intuitive Kanban-style
-                dashboard. Track progress, manage workflows, and keep everything
-                organized in one central hub.
-              </p>
-            </div>
-            <div class="col-12 col-md-6">
-              <img
-                src="static/images/screenshots/screenshot-1.png"
-                alt="Company Setup Screenshot"
-                class="img-fluid rounded-3 border"
-              />
-            </div>
+          <form class="email-form" data-list="waitlist" data-source="page">
+            <input type="email" name="email" maxlength="256" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required />
+            <input class="form-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit">Join the waitlist</button>
+          </form>
+          <p class="form-success" role="status" hidden>You're on the list. We'll be in touch when spots open up.</p>
+          <p class="form-error" role="alert" hidden>That didn't go through. Check your email address, or give it a minute and send it again.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer scale-in" data-reveal="0.1">
+    <div class="site-footer__panel">
+      <div class="site-footer__top">
+        <div class="site-footer__about">
+          <div>
+            <a href="/"><img class="site-footer__logo" src="/static/images/logo-paper.png" alt="Outset" width="1200" height="600" loading="lazy" /></a>
+            <p>Outset is an AI content tool for accountants, lawyers, financial advisors and consultants in their first years on their own. It interviews you for ten minutes, builds the week's marketing, and tells you what comes next.</p>
           </div>
-          <div class="screenshot-card row align-items-center mb-5">
-            <div class="col-12 col-md-6 order-md-2">
-              <h3 class="h4 mb-3">AI Content Assistant</h3>
-              <p class="text-secondary">
-                Chat naturally with our AI to create content. Get step-by-step
-                guidance, creative suggestions, and real-time assistance while
-                maintaining your brand voice and style.
-              </p>
-            </div>
-            <div class="col-12 col-md-6 order-md-1">
-              <img
-                src="static/images/screenshots/screenshot-2.png"
-                alt="Content Generation Screenshot"
-                class="img-fluid rounded-3 border"
-              />
-            </div>
-          </div>
-          <div class="screenshot-card row align-items-center">
-            <div class="col-12 col-md-6">
-              <h3 class="h4 mb-3">Review and Feedback</h3>
-              <p class="text-secondary">
-                Provide direct feedback to the AI about what works and what
-                needs improvement. The AI learns from your feedback and can
-                instantly regenerate content based on your specific requirements
-                and preferences.
-              </p>
-            </div>
-            <div class="col-12 col-md-6">
-              <img
-                src="static/images/screenshots/screenshot-3.png"
-                alt="Brand Voice Analysis Screenshot"
-                class="img-fluid rounded-3 border"
-              />
+          <div>
+            <p>Get new guides by email</p>
+            <div class="site-footer__signup">
+              <form class="footer-form" data-list="guides" data-source="footer">
+                <input type="email" name="email" maxlength="256" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required />
+                <input class="form-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <button type="submit" class="arrow-button" aria-label="Submit">
+                  <span class="arrow-button__inner">
+                    <span class="arrow-button__label">Submit</span>
+                    <span class="arrow-button__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.0457 8.13128L5.8733 15.3037L4.69479 14.1252L11.8672 6.95277L5.54568 6.95277L5.54568 5.28636H14.7121V14.4528L13.0457 14.4528V8.13128Z" fill="currentColor"/></svg></span>
+                  </span>
+                </button>
+              </form>
+              <p class="form-success" role="status" hidden>You're on the list. We'll email you when there's a new guide.</p>
+              <p class="form-error" role="alert" hidden>That didn't go through. Check your email address, or give it a minute and send it again.</p>
             </div>
           </div>
         </div>
-      </section>
+        <nav class="site-footer__links" aria-label="Footer">
+          <ul>
+            <li><a href="/#how-it-works">How it works</a></li>
+            <li><button type="button" data-waitlist-open>Join the waitlist</button></li>
+            <li><a href="https://www.linkedin.com/company/outsetapp" target="_blank" rel="me noopener">LinkedIn</a></li>
+          </ul>
+          <ul>
+            <li><a href="/for/bookkeepers">Guides for bookkeepers</a></li>
+            <li><a href="/for/financial-advisors">Guides for financial advisors</a></li>
+            <li><a href="/for/fractional-execs">Guides for fractional executives</a></li>
+            <li><a href="/for/coaches">Guides for coaches</a></li>
+            <li><a href="/for/lawyers">Guides for lawyers</a></li>
+            <li><a href="/for/consultants">Guides for consultants</a></li>
+            <li><a href="/for/msps">Guides for MSPs and IT consultants</a></li>
+            <li><a href="/for/engineers-architects">Guides for engineers and architects</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__legal">Copyright 2026 BrewPilot AI Inc. All rights reserved.</p>
+    </div>
+  </footer>
 
-      <!-- Contact and waitlist -->
-      <section
-        id="contact"
-        class="waitlist-section bg-white rounded-3 p-5 border"
-      >
-        <h2 class="text-center h2 fw-medium mb-4">Ready to elevate your content strategy?</h2>
-        <p style="height: 20px; margin: 0;"></p>
-        <div class="text-center">
-          <a href="https://login.brewpilot.com/authorize?response_type=code&client_id=9G1eDIH7kdnwTHDToqsXoQ7q6g6pRw9M&redirect_uri=https%3A%2F%2Fapp.brewpilot.com%2Fcallback&audience=BrewPilotBackEnd&scope=openid%20profile%20email&screen_hint=signup" class="btn btn-primary text-white">
-            Start trial
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer" x-data x-init="fetch('/components/nav_footer.html').then(res => res.text()).then(html => $el.innerHTML = html)">
-      <!-- Footer will load into here -->
-    </footer>
-  </body>
+  <button type="button" class="float-cta" data-waitlist-open>Join the waitlist <span aria-hidden="true">→</span></button>
+  <dialog class="waitlist-dialog" id="waitlist-dialog" aria-labelledby="waitlist-heading">
+    <button type="button" class="waitlist-dialog__close" aria-label="Close">×</button>
+    <h2 id="waitlist-heading">Join the waitlist</h2>
+    <p>Leave your email and we'll reach out when spots open up.</p>
+    <div>
+      <form class="email-form" data-list="waitlist" data-source="popup">
+        <input type="email" name="email" maxlength="256" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required />
+        <input class="form-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <p class="form-success" role="status" hidden>You're on the list. We'll be in touch when spots open up.</p>
+      <p class="form-error" role="alert" hidden>That didn't go through. Check your email address, or give it a minute and send it again.</p>
+    </div>
+  </dialog>
+</body>
 </html>
